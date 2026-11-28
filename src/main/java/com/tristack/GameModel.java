@@ -58,4 +58,49 @@ public class GameModel {
         return true;
     }
 
+    public boolean undo_Move() {
+
+        if (move_History.isEmpty()) {
+            return false;
+        }
+
+        Move lastMove = move_History.pop();
+
+        int from = lastMove.get_FromRod();
+        int to = lastMove.get_ToRod();
+
+        Disk disk = rods[to].pop_Disk();
+
+        rods[from].push_Disk(disk);
+
+        move_Count--;
+        return true;
+    }
+
+    public Rod get_Rod(int index) {
+
+        if (index < 0|| index >= rods.length) {
+            throw  new IllegalArgumentException("Invalid rod index.");
+        }
+
+        return rods[index];
+    }
+
+    public int get_MoveCount() {
+        return move_Count;
+    }
+
+    public int get_DiskCount() {
+        return disk_Count;
+    }
+
+    public void reset_Game() {
+        move_History.clear();
+        move_Count = 0;
+        initializeGame();
+    }
+
+    public boolean is_GameWon() {
+        return rods[2].get_DiskCount() == disk_Count;
+    }
 }
