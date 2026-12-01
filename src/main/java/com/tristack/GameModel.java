@@ -10,6 +10,10 @@ public class GameModel {
     private int move_Count;
 
     public GameModel(int disk_Count) {
+
+        if (disk_Count < 1 || disk_Count > 10) {
+            throw new IllegalArgumentException("Disk count must be between 1 and 10.");
+        }
         this.disk_Count = disk_Count;
         this.move_History = new Stack<>();
         this.move_Count = 0;
@@ -104,3 +108,4 @@ public class GameModel {
         return rods[2].get_DiskCount() == disk_Count;
     }
 }
+

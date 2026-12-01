@@ -5,7 +5,7 @@ public class Disk {
     private final int size;
 
     public Disk (int size) {
-        if (size < 0) {
+        if (size <= 0) {
             throw new IllegalArgumentException("Disk sizze must be greater than zero.");
         }
 
@@ -21,3 +21,4 @@ public class Disk {
         return "Disk size: " + size;
     }
 }
+

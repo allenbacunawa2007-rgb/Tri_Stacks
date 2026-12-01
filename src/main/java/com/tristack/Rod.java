@@ -1,7 +1,8 @@
 package com.tristack;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Stack;
-
 
 public class Rod {
     
@@ -11,6 +12,10 @@ public class Rod {
     public Rod (String name) {
         this.name = name;
         this.disks = new Stack<>();
+    }
+
+    public List<Disk> get_Disks() {
+        return new ArrayList<>(disks);
     }
 
     public boolean push_Disk(Disk disk) {

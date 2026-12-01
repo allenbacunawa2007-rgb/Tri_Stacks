@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tristack.PauseMenuController">
+   <children>
+      <ImageView fitHeight="720.0" fitWidth="1280.0">
+         <image>
+            <Image url="@../images/PAUSE.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="playAgainButton" layoutX="547.0" layoutY="338.0" prefHeight="46.0" prefWidth="179.0" text=" PLAY AGAIN" textFill="WHITE">
+         <font>
+            <Font size="30.0" />
+         </font>
+      </Label>
+      <Label layoutX="467.0" layoutY="449.0" prefHeight="86.0" prefWidth="348.0" text="    EXIT TO MAIN MENU" textAlignment="CENTER" textFill="WHITE">
+         <font>
+            <Font size="30.0" />
+         </font>
+      </Label>
+      <Button fx:id="playAgainButton" layoutX="467.0" layoutY="317.0" mnemonicParsing="false" onAction="#handlePlayAgain" opacity="0.01" prefHeight="85.0" prefWidth="350.0" />
+      <Button fx:id="mainMenuButton" layoutX="464.0" layoutY="451.0" mnemonicParsing="false" onAction="#handleMainMenu" opacity="0.01" prefHeight="86.0" prefWidth="353.0" />
+   </children>
+</AnchorPane>

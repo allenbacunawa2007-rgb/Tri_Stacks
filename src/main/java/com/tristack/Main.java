@@ -4,6 +4,7 @@ package com.tristack;
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -18,80 +19,72 @@ import javafx.stage.Stage;
 import javafx.fxml.FXMLLoader;
 import java.io.IOException;
 
+
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import javafx.scene.media.MediaView;
+
+
 public class Main extends Application {
 
     private int selectedRod = -1;
     private Label statusLabel;
 
     @Override
-    public void start(Stage stage) throws IOException {
+    public void start(Stage stage) {
 
-    FXMLLoader loader = new FXMLLoader(
-        getClass().getResource("/fxml/main_menu.fxml")
-    );
+        try {
+            String videoPath = getClass()
+                    .getResource("/videos/CMSC_INTRO_FINAL.mp4")
+                    .toExternalForm();
 
-    Scene scene = new Scene(loader.load(), 1280, 720);
+            Media media = new Media(videoPath);
+            MediaPlayer mediaPlayer = new MediaPlayer(media);
 
-    stage.setTitle("Tri-Stack");
-    stage.setScene(scene);
-    stage.setResizable(false);
-    stage.centerOnScreen();
-    stage.show();
-}
+            MediaView mediaView = new MediaView(mediaPlayer);
 
-    private Pane createRodView(int index) {
+            mediaView.setFitWidth(1280);
+            mediaView.setFitHeight(720);
+            mediaView.setPreserveRatio(false);
 
-        Pane rodArea = new Pane();
+            StackPane introRoot = new StackPane(mediaView);
+            Scene introScene = new Scene(introRoot, 1280, 720);
 
-        rodArea.setPrefSize(220, 330);
-        rodArea.setMinSize(220, 330);
-        rodArea.setMaxSize(220, 330);
-        rodArea.setPickOnBounds(true);
+            stage.setTitle("Tri-Stack");
+            stage.setScene(introScene);
+            stage.setResizable(false);
+            stage.show();
 
-        // Vertical rod
-        Rectangle shaft = new Rectangle(104, 30, 12, 240);
-        shaft.setFill(Color.web("#39D9D0"));
+            // Transition to the main menu after playback
+            mediaPlayer.setOnEndOfMedia(() -> {
 
-        // Horizontal base
-        Rectangle base = new Rectangle(25, 270, 170, 16);
-        base.setFill(Color.web("#354B59"));
+                mediaPlayer.stop();
+                mediaPlayer.dispose();
 
-        // Rod label
-        Label rodLabel = new Label("ROD " + (char) ('A' + index));
-        rodLabel.setLayoutX(88);
-        rodLabel.setLayoutY(295);
-        rodLabel.setStyle("-fx-text-fill: white; -fx-font-size: 15px;");
-        rodLabel.setMouseTransparent(true);
+                try {
+                    FXMLLoader loader = new FXMLLoader(
+                        getClass().getResource("/fxml/main_menu.fxml")
+                    );
 
-        rodArea.getChildren().addAll(shaft, base, rodLabel);
+                    Parent root = loader.load();
 
-        // Click interaction
-        rodArea.setOnMouseClicked(event -> handleRodClick(index));
-        rodArea.setCursor(Cursor.HAND);
+                    stage.setScene(new Scene(root, 1280, 720));
+                    stage.show();
 
-        return rodArea;
-    }
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            });
 
-    private void handleRodClick(int clickedRod) {
+            // Handle video errors
+            mediaPlayer.setOnError(() -> {
+                System.out.println("INTRO VIDEO ERROR: " + mediaPlayer.getError());
+            });
 
-        if (selectedRod == -1) {
+            mediaPlayer.play();
 
-            selectedRod = clickedRod;
-
-            statusLabel.setText(
-                "SOURCE SELECTED: ROD " + (char) ('A' + clickedRod)
-            );
-
-        } else {
-
-            statusLabel.setText(
-                "SELECTED MOVE: ROD " +
-                (char) ('A' + selectedRod) +
-                " TO ROD " +
-                (char) ('A' + clickedRod)
-            );
-
-            selectedRod = -1;
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 

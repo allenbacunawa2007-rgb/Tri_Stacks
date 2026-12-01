@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tristack.TutorialController">
+   <children>
+      <ImageView fitHeight="720.0" fitWidth="1280.0">
+         <image>
+            <Image url="@../images/TUTORIAL.png" />
+         </image>
+      </ImageView>
+      <Button fx:id="backButton" layoutX="1183.0" layoutY="58.0" mnemonicParsing="false" onAction="#handleBackClick" opacity="0.1" prefHeight="48.0" prefWidth="51.0" />
+   </children>
+</AnchorPane>
