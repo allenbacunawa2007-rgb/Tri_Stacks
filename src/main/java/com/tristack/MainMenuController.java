@@ -17,6 +17,8 @@ public class MainMenuController {
 
     @FXML
     private void handlePlayClick(MouseEvent event) {
+
+        AudioManager.playClickSound();
         try {
             FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/fxml/story_screen.fxml")
@@ -58,15 +60,18 @@ public class MainMenuController {
 
     @FXML
     private void handleTutorialClick(MouseEvent event) {
+        AudioManager.playClickSound();
         loadScreen(event, "/fxml/tutorial_screen.fxml");
     }
 
     @FXML
     private void handleCreditsClick(MouseEvent event) {
+        AudioManager.playClickSound();
         loadScreen(event, "/fxml/credits_screen.fxml");
     }
 
     public void handleExitClick(MouseEvent event) {
+        AudioManager.playClickSound();
         System.out.println("EXIT clicked");
         Platform.exit();
     }

@@ -1,28 +1,18 @@
 
 package com.tristack;
 
+import java.io.IOException;
+
 import javafx.application.Application;
-import javafx.geometry.Pos;
-import javafx.scene.Cursor;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
-import javafx.stage.Stage;
-import javafx.fxml.FXMLLoader;
-import java.io.IOException;
-
-
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaView;
+import javafx.stage.Stage;
 
 
 public class Main extends Application {
@@ -70,6 +60,8 @@ public class Main extends Application {
 
                     stage.setScene(new Scene(root, 1280, 720));
                     stage.show();
+
+                    AudioManager.playBackgroundMusic();
 
                 } catch (IOException e) {
                     e.printStackTrace();

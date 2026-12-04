@@ -14,6 +14,8 @@ public class TutorialController {
 
     @FXML
     private void handleBackClick(ActionEvent event) {
+
+        AudioManager.playClickSound();
         try {
             Parent root = FXMLLoader.load(
                 getClass().getResource("/fxml/main_menu.fxml")

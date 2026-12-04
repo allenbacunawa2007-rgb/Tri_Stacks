@@ -146,6 +146,8 @@ public class StoryController {
     @FXML
     private void handleContinue(ActionEvent event) {
 
+        AudioManager.playClickSound();
+
         System.out.println("Selected disks: " + diskCount);
 
         try {

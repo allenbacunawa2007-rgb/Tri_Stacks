@@ -105,7 +105,13 @@ public class GameModel {
     }
 
     public boolean is_GameWon() {
-        return rods[2].get_DiskCount() == disk_Count;
+    for (Rod rod : rods) {
+        if (rod.get_DiskCount() == disk_Count) {
+            return true;
+        }
     }
+
+    return false;
+}
 }
 

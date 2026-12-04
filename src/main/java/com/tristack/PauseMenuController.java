@@ -14,6 +14,8 @@ public class PauseMenuController {
 
     @FXML
     private void handlePlayAgain(ActionEvent event) {
+
+        AudioManager.playClickSound();
         try {
             Parent root = FXMLLoader.load(
                 getClass().getResource("/fxml/story_screen.fxml")
@@ -32,10 +34,14 @@ public class PauseMenuController {
 
     @FXML
     private void handleMainMenu(ActionEvent event) {
+
+        AudioManager.playClickSound();
         loadScreen(event, "/fxml/main_menu.fxml");
     }
 
     private void loadScreen(ActionEvent event, String fxmlPath) {
+
+        AudioManager.playClickSound();
         try {
             Parent root = FXMLLoader.load(
                 getClass().getResource(fxmlPath)

@@ -1,7 +1,7 @@
 com\tristack\Rod.class
 com\tristack\Main.class
 com\tristack\Disk.class
-com\tristack\GameModel_test.class
+com\tristack\AudioManager.class
 com\tristack\StoryController.class
 com\tristack\MainMenuController.class
 com\tristack\HanoiSolver.class
@@ -9,7 +9,5 @@ com\tristack\CreditsController.class
 com\tristack\GameModel.class
 com\tristack\TutorialController.class
 com\tristack\Move.class
-com\tristack\HanoiSolverTest.class
 com\tristack\GameScreenController.class
-com\tristack\RpdTest.class
 com\tristack\PauseMenuController.class

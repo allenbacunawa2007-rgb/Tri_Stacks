@@ -18,14 +18,13 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import javafx.scene.media.MediaView;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
-import javafx.scene.media.MediaView;
 
 public class GameScreenController {
 
@@ -171,13 +170,12 @@ public class GameScreenController {
 
     private void handleRodClick(double clickX) {
 
+        AudioManager.playClickSound();
+
         if (selectedRod == -1) {
             return;
         }
 
-        if (gameModel.is_GameWon()) {
-            showVictoryScreen();
-        }
         int destinationRod;
 
         if (clickX < 494.5) {
@@ -188,7 +186,7 @@ public class GameScreenController {
             destinationRod = 2;
         }
 
-        if (gameModel.move_Disk(selectedRod, destinationRod)) {
+        if (gameModel.move_Disk(selectedRod, destinationRod)){
 
             stepCountLabel.setText(
                 String.valueOf(gameModel.get_MoveCount())
@@ -205,6 +203,7 @@ public class GameScreenController {
 
    @FXML
     private void handleAutoSolve() {
+        AudioManager.playClickSound();
 
         if (autoSolveTimeline != null && autoSolveTimeline.getStatus() == Timeline.Status.RUNNING) {
             return;
@@ -267,6 +266,8 @@ public class GameScreenController {
     @FXML
     private void handlePauseClick(ActionEvent event) {
 
+        AudioManager.playClickSound();
+
         if (autoSolveTimeline != null) {
             autoSolveTimeline.stop();
             autoSolveButton.setDisable(false);
@@ -307,10 +308,22 @@ public class GameScreenController {
     @FXML
     private void handleVictoryContinue() {
 
+        AudioManager.playClickSound();
+
+        AudioManager.pauseBackgroundMusic();
         try {
-            String videoPath = getClass()
-                    .getResource("/videos/CMSC_122_OUTRO.mp4")
-                    .toExternalForm();
+            
+            // String videoPath = getClass()
+            //         .getResource("/videos/CMSC_122_OUTRO.mp4")
+            //         .toExternalForm();
+            var videoResource = getClass().getResource("/videos/CMSC_122_OUTRO.mp4");
+
+                if (videoResource == null) {
+                    System.out.println("OUTRO VIDEO NOT FOUND!");
+                    return;
+                }
+
+                String videoPath = videoResource.toExternalForm();
 
             Media media = new Media(videoPath);
             mediaPlayer = new MediaPlayer(media);
@@ -345,6 +358,8 @@ public class GameScreenController {
 
                     stage.setScene(new Scene(root, 1280, 720));
                     stage.show();
+
+                    AudioManager.restartBackgroundMusic();
 
                 } catch (IOException e) {
                     e.printStackTrace();
