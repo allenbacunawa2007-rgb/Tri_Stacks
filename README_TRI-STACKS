@@ -1,0 +1,31 @@
+# Tri-Stack: The Tower Puzzle Game
+
+Tri-Stack is a JavaFX desktop implementation of the classic **Tower of Hanoi** puzzle. Move all disks from the starting rod to another rod while following the puzzle's rules.
+
+## Features
+
+- Play the puzzle manually with **1 to 10 disks**.
+- Automatically generate a solution using a **recursive Tower of Hanoi algorithm**.
+- Validate moves so a larger disk cannot be placed on a smaller disk.
+- Track the move count, undo moves, and reset the puzzle.
+
+## Technologies
+
+- Java 26
+- JavaFX 26.0.2
+- Maven
+
+## Run the Project
+
+Make sure Java 26 and Maven are installed, then run:
+
+```bash
+git clone https://github.com/allenbacunawa2007-rgb/Tri_Stacks.git
+cd Tri_Stacks
+mvn clean compile
+mvn exec:java -Dexec.mainClass="com.tristack.Main"
+```
+
+## Objective and Rules
+
+Move the entire stack from the starting rod to the destination rod. Only one disk may be moved at a time, and a larger disk may never be placed on top of a smaller disk.

@@ -6,7 +6,7 @@ public class Disk {
 
     public Disk (int size) {
         if (size <= 0) {
-            throw new IllegalArgumentException("Disk sizze must be greater than zero.");
+            throw new IllegalArgumentException("Disk size must be greater than zero.");
         }
 
         this.size = size;
